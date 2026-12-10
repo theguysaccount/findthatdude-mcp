@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "org.findthatdude/mcp",
+  "title": "FindThatDude Dating Safety & OSINT",
+  "description": "Zero-auth dating safety & OSINT: 14-site handle sweep, scam script check & 50-state .gov courts.",
+  "version": "1.3.0",
+  "websiteUrl": "https://findthatdude.org/mcp",
+  "repository": {
+    "url": "https://github.com/theguysaccount/findthatdude-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://findthatdude.org/api/mcp"
+    }
+  ]
+}
