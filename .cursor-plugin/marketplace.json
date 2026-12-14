@@ -1,0 +1,19 @@
+{
+  "name": "findthatdude-plugins",
+  "owner": {
+    "name": "FindThatDude",
+    "email": "35159900+theguysaccount@users.noreply.github.com"
+  },
+  "plugins": [
+    {
+      "name": "findthatdude",
+      "version": "1.3.1",
+      "source": "./",
+      "description": "Check dating scam signals, review public handles and find US court portals.",
+      "author": {
+        "name": "FindThatDude",
+        "email": "35159900+theguysaccount@users.noreply.github.com"
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "findthatdude": {
+      "type": "http",
+      "url": "https://findthatdude.org/api/mcp"
+    }
+  }
+}

@@ -1,14 +1,14 @@
 {
   "name": "findthatdude-mcp",
-  "version": "1.3.0",
-  "description": "Zero-auth MCP server for lawful dating safety & public OSINT: 14-platform handle sweep, romance-scam chat audit, EXIF/C2PA header forensics, and 50-state .gov court lookup.",
+  "version": "1.3.1",
+  "description": "Check dating scam signals, review public handles and find US court portals.",
   "type": "module",
-  "main": "bin/findthatdude-mcp.mjs",
+  "main": "cli/findthatdude-mcp.mjs",
   "bin": {
-    "findthatdude-mcp": "bin/findthatdude-mcp.mjs"
+    "findthatdude-mcp": "cli/findthatdude-mcp.mjs"
   },
   "files": [
-    "bin/findthatdude-mcp.mjs",
+    "cli/findthatdude-mcp.mjs",
     "glama.json",
     "server.json",
     "README.md",
@@ -18,8 +18,8 @@
     "node": ">=18.0.0"
   },
   "scripts": {
-    "start": "node bin/findthatdude-mcp.mjs",
-    "test": "node bin/findthatdude-mcp.mjs --self-test"
+    "start": "node cli/findthatdude-mcp.mjs",
+    "test": "node scripts/validate.mjs && node cli/findthatdude-mcp.mjs --self-test"
   },
   "keywords": [
     "mcp",

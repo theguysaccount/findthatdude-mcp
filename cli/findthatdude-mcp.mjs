@@ -16,14 +16,14 @@ function getArgValue(flag) {
 const endpoint = getArgValue('--url') || process.env.FTD_MCP_URL || DEFAULT_ENDPOINT;
 
 if (args.includes('--version') || args.includes('-v')) {
-  process.stdout.write('findthatdude-mcp 1.3.0\n');
+  process.stdout.write('findthatdude-mcp 1.3.1\n');
   process.exit(0);
 }
 
 if (args.includes('--help') || args.includes('-h')) {
   process.stdout.write(
     [
-      'findthatdude-mcp — FindThatDude MCP stdio-to-HTTP bridge (v1.3.0)',
+      'findthatdude-mcp — FindThatDude MCP stdio-to-HTTP bridge (v1.3.1)',
       '',
       'Usage:',
       '  npx -y github:theguysaccount/findthatdude-mcp',
@@ -51,8 +51,8 @@ async function forwardJsonRpc(msg) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Accept: 'application/json',
-        'User-Agent': 'findthatdude-mcp/1.3.0',
+        Accept: 'application/json, text/event-stream',
+        'User-Agent': 'findthatdude-mcp/1.3.1',
       },
       body: JSON.stringify(msg),
     });
@@ -84,7 +84,7 @@ async function runSelfTest() {
     method: 'initialize',
     params: {
       protocolVersion: '2025-03-26',
-      clientInfo: { name: 'findthatdude-mcp-self-test', version: '1.3.0' },
+      clientInfo: { name: 'findthatdude-mcp-self-test', version: '1.3.1' },
       capabilities: {},
     },
   });
@@ -127,13 +127,11 @@ async function runSelfTest() {
     params: {
       name: 'audit_dating_profile',
       arguments: {
-        handle: '@mkbhd',
-        messageText: 'Asked to move to Telegram and trade USDT daily',
-        fullNameAndState: 'Jordan Mercer TX',
+        photoUrl: 'https://findthatdude.org/og-card.png',
       },
     },
   });
-  if (!auditRes?.result?.content?.[0]?.text) {
+  if (!auditRes?.result?.structuredContent?.photoForensics?.inspected) {
     throw new Error(`audit_dating_profile returned empty content: ${JSON.stringify(auditRes)}`);
   }
 
