@@ -1,5 +1,7 @@
 # FindThatDude MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-theguysaccount-findthatdude-mcp-25aae763/badge.svg)](https://www.tensorblock.co/mcp/servers/github-theguysaccount-findthatdude-mcp-25aae763)
+
 Check dating scam signals, review public handles and find US court portals. The Node.js bridge forwards requests to the [hosted service](https://findthatdude.org/mcp) over Streamable HTTP. No API key is required.
 
 ## Connect
