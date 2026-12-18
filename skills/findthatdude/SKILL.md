@@ -1,6 +1,6 @@
 ---
 name: findthatdude
-description: Check dating scam signals, review public handles and find US court portals.
+description: Check for dating scam signals, review public handles and find U.S. court portals.
 ---
 
 # FindThatDude
@@ -14,3 +14,12 @@ Connect to `https://findthatdude.org/api/mcp` using Streamable HTTP. Call `tools
 5. Return the relevant observations and source links. Keep sensitive input out of summaries and avoid including personal search queries in shared URLs.
 
 If a tool fails, identify which check is unavailable. Do not invent results. Read the [MCP privacy policy](https://findthatdude.org/mcp#privacy) before sharing data.
+
+
+## External checks
+
+Get the user’s permission before sharing a handle with all 13 platforms below or requesting a photo from its host. `allowExternal: true` covers the entire request. Omit unapproved handles and photos. Use public HTTPS photo URLs without credentials, query strings or fragments. By default, profile reviews skip external checks and handle checks return instructions.
+
+Platforms checked are Bluesky, GitHub, GitLab, Keybase, Linktree, Medium, Reddit, SoundCloud, Substack, Telegram, TikTok, Vimeo and YouTube.
+
+Vercel and Cloudflare process requests. RSIO logs tool names, counts, error flags, timing and broad client categories. RSIO doesn’t log inputs or results. Clients and external services may keep their own logs.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0
+
+Checks are free. FindThatDude links omit personal details. Have the user enter any required details on the site. Paid services require separate checkout.
+
+Get the user’s permission before sharing a handle with all 13 platforms below or requesting a photo from its host. `allowExternal: true` covers the entire request. Omit unapproved handles and photos. Use public HTTPS photo URLs without credentials, query strings or fragments. By default, profile reviews skip external checks and handle checks return instructions.
+
+Platforms checked are Bluesky, GitHub, GitLab, Keybase, Linktree, Medium, Reddit, SoundCloud, Substack, Telegram, TikTok, Vimeo and YouTube.
+
 ## 1.4.0
 
 - Upgraded hosted Streamable HTTP MCP v1.4.0 parity with strict Draft-07 `additionalProperties: false` `outputSchema` across all 6 orthogonal tools (Glama TDQS `A 4.5/5.0`).

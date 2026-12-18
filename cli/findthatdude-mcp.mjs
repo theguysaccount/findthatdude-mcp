@@ -16,14 +16,14 @@ function getArgValue(flag) {
 const endpoint = getArgValue('--url') || process.env.FTD_MCP_URL || DEFAULT_ENDPOINT;
 
 if (args.includes('--version') || args.includes('-v')) {
-  process.stdout.write('findthatdude-mcp 1.4.0\n');
+  process.stdout.write('findthatdude-mcp 1.5.0\n');
   process.exit(0);
 }
 
 if (args.includes('--help') || args.includes('-h')) {
   process.stdout.write(
     [
-      'findthatdude-mcp — FindThatDude MCP stdio-to-HTTP bridge (v1.4.0)',
+      'findthatdude-mcp — FindThatDude MCP stdio-to-HTTP bridge (v1.5.0)',
       '',
       'Usage:',
       '  npx -y github:theguysaccount/findthatdude-mcp',
@@ -47,12 +47,17 @@ async function forwardJsonRpc(msg) {
   const isNotification =
     msg.id === undefined || msg.id === null || String(msg.method || '').startsWith('notifications/');
   try {
+    const destination = new URL(endpoint);
+    if (destination.protocol !== 'https:' || destination.username || destination.password || destination.search || destination.hash)
+      throw new Error('Use a clean HTTPS endpoint.');
     const res = await fetch(endpoint, {
+      redirect: 'error',
+      signal: AbortSignal.timeout(20000),
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json, text/event-stream',
-        'User-Agent': 'findthatdude-mcp/1.4.0',
+        'User-Agent': args.includes('--self-test') ? 'FindThatDude-Inspector/1.5.0' : 'findthatdude-mcp/1.5.0',
       },
       body: JSON.stringify(msg),
     });
@@ -71,7 +76,7 @@ async function forwardJsonRpc(msg) {
       id: msg.id,
       error: {
         code: -32603,
-        message: `FindThatDude MCP upstream error: ${err?.message || 'Unknown error'}`,
+        message: 'MCP request failed. Check the HTTPS endpoint.',
       },
     };
   }
@@ -84,7 +89,7 @@ async function runSelfTest() {
     method: 'initialize',
     params: {
       protocolVersion: '2025-03-26',
-      clientInfo: { name: 'findthatdude-mcp-self-test', version: '1.4.0' },
+      clientInfo: { name: 'findthatdude-mcp-self-test', version: '1.5.0' },
       capabilities: {},
     },
   });
@@ -149,11 +154,11 @@ async function runSelfTest() {
     params: {
       name: 'audit_dating_profile',
       arguments: {
-        photoUrl: 'https://findthatdude.org/og-card.png',
+        messageText: 'A redacted example message',
       },
     },
   });
-  if (!auditRes?.result?.structuredContent?.photoForensics?.inspected || !auditRes?.result?.structuredContent?.webVerifierUrl) {
+  if (auditRes?.result?.structuredContent?.photoForensics !== null || !auditRes?.result?.structuredContent?.webVerifierUrl) {
     throw new Error(`audit_dating_profile returned incomplete content: ${JSON.stringify(auditRes)}`);
   }
 
@@ -208,7 +213,7 @@ if (args.includes('--self-test')) {
       if (/^Content-Length:\s*\d+/i.test(head)) {
         lspFraming = true;
         const headerEnd = buffer.indexOf('\r\n\r\n');
-        if (headerEnd === -1) return;
+        if (headerEnd === -1) { if(buffer.length>8192)process.exit(1); return; }
         const headerText = buffer.slice(0, headerEnd).toString('utf8');
         const m = headerText.match(/Content-Length:\s*(\d+)/i);
         if (!m) {
@@ -216,6 +221,7 @@ if (args.includes('--self-test')) {
           return;
         }
         const len = Number(m[1]);
+        if (!Number.isSafeInteger(len)||len>64*1024)process.exit(1);
         const bodyStart = headerEnd + 4;
         if (buffer.length < bodyStart + len) return;
         const rawJson = buffer.slice(bodyStart, bodyStart + len).toString('utf8');
@@ -223,7 +229,8 @@ if (args.includes('--self-test')) {
         enqueueMessage(rawJson);
       } else {
         const nl = buffer.indexOf('\n');
-        if (nl === -1) return;
+        if (nl === -1) { if(buffer.length>64*1024)process.exit(1);return; }
+        if(nl>64*1024)process.exit(1);
         const line = buffer.slice(0, nl).toString('utf8').trim();
         buffer = buffer.slice(nl + 1);
         if (line) enqueueMessage(line);

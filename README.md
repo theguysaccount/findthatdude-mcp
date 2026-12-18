@@ -1,6 +1,6 @@
 # FindThatDude MCP
 
-Check dating scam signals, review public handles and find US court portals. The Node.js bridge (`v1.4.0`, Glama TDQS `A 4.5/5.0`) forwards requests to the [hosted service](https://findthatdude.org/mcp) over Streamable HTTP with strict Draft-07 `outputSchema` and pre-filled browser/concierge deep links. No API key is required.
+Check for dating scam signals, review public handles and find U.S. court portals.
 
 ## Connect
 
@@ -27,15 +27,23 @@ npx -y github:theguysaccount/findthatdude-mcp
 | Tool | What it does |
 | --- | --- |
 | `score_catfish_signals` | Score selected behavioral signals with the site’s 15-signal rubric. Scores are heuristic. |
-| `check_username_footprint` | Check a public handle on 14 platforms. Matches do not establish identity. |
+| `check_username_footprint` | Check a public handle on up to 13 platforms with permission. Matches do not establish identity. |
 | `analyze_phone_pattern` | Check phone formatting and area code patterns. Carrier and owner are unknown. |
 | `analyze_scam_message` | Identify phrase matches in a redacted dating message. A match alone does not establish fraud. |
 | `lookup_person_public_records` | Resolve a full name and state to manual public-record search links. No records are retrieved. |
-| `audit_dating_profile` | Combine supplied observations, optional public image headers, handle checks, court links and message patterns. Only selected signal IDs affect the score. |
+| `audit_dating_profile` | Combine supplied observations, optional public image headers, handle checks, court links and message patterns. |
 
 ## Privacy and limits
 
-Use for consumer dating safety only. Redact sensitive messages. Public handles can be shared by unrelated people. Court links support manual research. Do not use these tools for tenant, credit or employment screening. See the [MCP privacy policy](https://findthatdude.org/mcp#privacy) and [security policy](SECURITY.md).
+For personal dating safety only. Redact private details before submitting a check. Results can’t prove identity or fraud. Never use them for employment, housing or credit decisions.
+
+Checks are free. FindThatDude links omit personal details. Have the user enter any required details on the site. Paid services require separate checkout.
+
+Get the user’s permission before sharing a handle with all 13 platforms below or requesting a photo from its host. `allowExternal: true` covers the entire request. Omit unapproved handles and photos. Use public HTTPS photo URLs without credentials, query strings or fragments. By default, profile reviews skip external checks and handle checks return instructions.
+
+Platforms checked are Bluesky, GitHub, GitLab, Keybase, Linktree, Medium, Reddit, SoundCloud, Substack, Telegram, TikTok, Vimeo and YouTube.
+
+Vercel and Cloudflare process requests. RSIO logs tool names, counts, error flags, timing and broad client categories. RSIO doesn’t log inputs or results. Clients and external services may keep their own logs.
 
 ## Skill and validation
 

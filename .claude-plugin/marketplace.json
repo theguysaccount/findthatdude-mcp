@@ -7,9 +7,9 @@
   "plugins": [
     {
       "name": "findthatdude",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "source": "./",
-      "description": "Check dating scam signals, review public handles and find US court portals.",
+      "description": "Check for dating scam signals, review public handles and find U.S. court portals.",
       "author": {
         "name": "FindThatDude",
         "email": "35159900+theguysaccount@users.noreply.github.com"
@@ -17,7 +17,7 @@
     }
   ],
   "metadata": {
-    "description": "Check dating scam signals, review public handles and find US court portals."
+    "description": "Check for dating scam signals, review public handles and find U.S. court portals."
   },
   "privacyPolicyUrl": "https://findthatdude.org/mcp#privacy"
 }

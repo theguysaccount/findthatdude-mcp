@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "org.findthatdude/mcp",
   "title": "FindThatDude Dating Safety & OSINT",
-  "description": "Check dating scam signals, review public handles and find US court portals.",
-  "version": "1.4.0",
+  "description": "Check for dating scam signals, review public handles and find U.S. court portals.",
+  "version": "1.5.0",
   "websiteUrl": "https://findthatdude.org/mcp",
   "repository": {
     "url": "https://github.com/theguysaccount/findthatdude-mcp",
