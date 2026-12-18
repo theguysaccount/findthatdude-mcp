@@ -16,14 +16,14 @@ function getArgValue(flag) {
 const endpoint = getArgValue('--url') || process.env.FTD_MCP_URL || DEFAULT_ENDPOINT;
 
 if (args.includes('--version') || args.includes('-v')) {
-  process.stdout.write('findthatdude-mcp 1.3.1\n');
+  process.stdout.write('findthatdude-mcp 1.4.0\n');
   process.exit(0);
 }
 
 if (args.includes('--help') || args.includes('-h')) {
   process.stdout.write(
     [
-      'findthatdude-mcp — FindThatDude MCP stdio-to-HTTP bridge (v1.3.1)',
+      'findthatdude-mcp — FindThatDude MCP stdio-to-HTTP bridge (v1.4.0)',
       '',
       'Usage:',
       '  npx -y github:theguysaccount/findthatdude-mcp',
@@ -52,7 +52,7 @@ async function forwardJsonRpc(msg) {
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json, text/event-stream',
-        'User-Agent': 'findthatdude-mcp/1.3.1',
+        'User-Agent': 'findthatdude-mcp/1.4.0',
       },
       body: JSON.stringify(msg),
     });
@@ -84,7 +84,7 @@ async function runSelfTest() {
     method: 'initialize',
     params: {
       protocolVersion: '2025-03-26',
-      clientInfo: { name: 'findthatdude-mcp-self-test', version: '1.3.1' },
+      clientInfo: { name: 'findthatdude-mcp-self-test', version: '1.4.0' },
       capabilities: {},
     },
   });
@@ -106,7 +106,8 @@ async function runSelfTest() {
     method: 'tools/list',
     params: {},
   });
-  const toolNames = (listRes?.result?.tools || []).map((t) => t.name);
+  const tools = listRes?.result?.tools || [];
+  const toolNames = tools.map((t) => t.name);
   for (const req of [
     'score_catfish_signals',
     'check_username_footprint',
@@ -115,14 +116,35 @@ async function runSelfTest() {
     'lookup_person_public_records',
     'audit_dating_profile',
   ]) {
-    if (!toolNames.includes(req)) {
+    const tool = tools.find((t) => t.name === req);
+    if (!tool) {
       throw new Error(`Missing expected tool "${req}" in [${toolNames.join(', ')}]`);
     }
+    if (!tool.outputSchema || tool.outputSchema.additionalProperties !== false) {
+      throw new Error(`Tool "${req}" missing strict Draft-07 outputSchema`);
+    }
+  }
+
+  const scoreRes = await forwardJsonRpc({
+    jsonrpc: '2.0',
+    id: 3,
+    method: 'tools/call',
+    params: {
+      name: 'score_catfish_signals',
+      arguments: {
+        signalIds: ['fin_crypto_invest', 'comm_off_platform'],
+        targetHint: '@demo_check',
+      },
+    },
+  });
+  const sc = scoreRes?.result?.structuredContent;
+  if (!sc?.band || !Array.isArray(sc?.nextSteps) || !sc?.webVerifierUrl || !sc?.conciergeUrl) {
+    throw new Error(`score_catfish_signals schema parity check failed: ${JSON.stringify(scoreRes)}`);
   }
 
   const auditRes = await forwardJsonRpc({
     jsonrpc: '2.0',
-    id: 3,
+    id: 4,
     method: 'tools/call',
     params: {
       name: 'audit_dating_profile',
@@ -131,8 +153,8 @@ async function runSelfTest() {
       },
     },
   });
-  if (!auditRes?.result?.structuredContent?.photoForensics?.inspected) {
-    throw new Error(`audit_dating_profile returned empty content: ${JSON.stringify(auditRes)}`);
+  if (!auditRes?.result?.structuredContent?.photoForensics?.inspected || !auditRes?.result?.structuredContent?.webVerifierUrl) {
+    throw new Error(`audit_dating_profile returned incomplete content: ${JSON.stringify(auditRes)}`);
   }
 
   process.stdout.write(

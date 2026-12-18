@@ -1,6 +1,6 @@
 # FindThatDude MCP
 
-Check dating scam signals, review public handles and find US court portals. The Node.js bridge forwards requests to the [hosted service](https://findthatdude.org/mcp) over Streamable HTTP. No API key is required.
+Check dating scam signals, review public handles and find US court portals. The Node.js bridge (`v1.4.0`, Glama TDQS `A 4.5/5.0`) forwards requests to the [hosted service](https://findthatdude.org/mcp) over Streamable HTTP with strict Draft-07 `outputSchema` and pre-filled browser/concierge deep links. No API key is required.
 
 ## Connect
 
