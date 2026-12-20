@@ -1,8 +1,15 @@
 # FindThatDude MCP
 
-[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-theguysaccount-findthatdude-mcp-25aae763/badge.svg)](https://www.tensorblock.co/mcp/servers/github-theguysaccount-findthatdude-mcp-25aae763)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-theguysaccount-findthatdude-mcp-25aae763/badge.svg)](https://www.tensorblock.co/mcp/servers/github-theguysaccount-findthatdude-mcp-25aae763) [![FindThatDude MCP server on Glama](https://glama.ai/mcp/servers/theguysaccount/findthatdude-mcp/badges/score.svg)](https://glama.ai/mcp/servers/theguysaccount/findthatdude-mcp)
 
 Check for dating scam signals, review public handles and find U.S. court portals.
+
+## Try it on Glama
+
+Browse all 6 tools, inspect the Glama quality score (TDQS A, 4.5/5.0), and test the server online with [MCP Inspector](https://glama.ai/mcp/inspector):
+
+- **Glama Server Listing:** [theguysaccount/findthatdude-mcp](https://glama.ai/mcp/servers/theguysaccount/findthatdude-mcp)
+- **Glama Remote Connector:** [org.findthatdude/mcp](https://glama.ai/mcp/connectors/org.findthatdude/mcp)
 
 ## Connect
 
