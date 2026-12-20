@@ -1,5 +1,7 @@
 # FindThatDude MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-theguysaccount-findthatdude-mcp-25aae763/badge.svg)](https://www.tensorblock.co/mcp/servers/github-theguysaccount-findthatdude-mcp-25aae763)
+
 Check for dating scam signals, review public handles and find U.S. court portals.
 
 ## Connect
